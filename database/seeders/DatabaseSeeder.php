@@ -2,11 +2,8 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use App\Models\Category;
-use App\Models\Product;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 
 class DatabaseSeeder extends Seeder
 {
@@ -17,42 +14,14 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // Buat Kategori
-        $frozen = Category::create(['name' => 'Frozen']);
-        $bakery = Category::create(['name' => 'Bakery']);
-
-        // Buat Produk Frozen
-        Product::create([
-            'category_id' => $frozen->id,
-            'name' => 'Nugget Ayam',
-            'description' => 'Nugget ayam premium',
-            'price' => 25000,
-            'unit' => 'Pack',
-        ]);
-
-        Product::create([
-            'category_id' => $frozen->id,
-            'name' => 'Sosis Sapi',
-            'description' => 'Sosis sapi berkualitas',
-            'price' => 30000,
-            'unit' => 'Pack',
-        ]);
-
-        // Buat Produk Bakery
-        Product::create([
-            'category_id' => $bakery->id,
-            'name' => 'Roti Tawar',
-            'description' => 'Roti tawar lembut',
-            'price' => 15000,
-            'unit' => 'Pcs',
-        ]);
-
-        Product::create([
-            'category_id' => $bakery->id,
-            'name' => 'Donat',
-            'description' => 'Donat manis lembut',
-            'price' => 5000,
-            'unit' => 'Pcs',
+        // Panggil seeder secara berurutan — Store harus ada sebelum User & Product
+        // Urutan penting: Wilayah → Store → Produk → User → Data dummy
+        $this->call([
+            WilayahSeeder::class,      // 1. Data provinsi/kabupaten/kecamatan
+            StoreSeeder::class,         // 2. Toko (membutuhkan district_id dari wilayah)
+            ProductSeeder::class,       // 3. Produk (membutuhkan store_id)
+            UserSeeder::class,          // 4. User (membutuhkan store_id)
+            DummyDataSeeder::class,     // 5. Data dummy (membutuhkan produk & user)
         ]);
     }
 }

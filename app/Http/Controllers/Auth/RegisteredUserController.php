@@ -27,24 +27,27 @@ class RegisteredUserController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
-        $request->validate([
+        $validatedData = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 
+        // Langsung buat user di database dan set email_verified_at agar aktif instan
         $user = User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
+            'name' => $validatedData['name'],
+            'email' => $validatedData['email'],
+            'password' => Hash::make($validatedData['password']),
+            'role' => 'pelanggan', // Sesuaikan dengan role pelanggan di sistem Toko FAA kamu
+            'email_verified_at' => now(), 
         ]);
 
         event(new Registered($user));
 
-        // Login otomatis setelah register
+        // Otomatis login tanpa perlu verifikasi kode ke email lagi
         Auth::login($user);
 
-        // Redirect ke dashboard
-        return redirect()->route('dashboard')->with('success', 'Registrasi berhasil! Selamat datang.');
+        // Langsung arahkan ke halaman beranda utama (welcome)
+        return redirect()->route('welcome');
     }
 }
