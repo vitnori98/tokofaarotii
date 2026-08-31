@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'Infografis - FAA Frozen Food & Bakery')
+@section('title', 'Sertifikat - FAA Frozen Food & Bakery')
 
 @section('content')
 <style>
@@ -37,12 +37,12 @@
     <div class="hero-bg"></div>
     <div class="hero-overlay"></div>
     <div class="hero-content" data-aos="fade-up">
-        <h1>Infografis</h1>
-        <p>Informasi menarik seputar gizi, cara penyajian, dan tips bermanfaat dari FAA Frozen Food & Bakery.</p>
+        <h1>Sertifikat</h1>
+        <p> Bukti Kualifikasi dan Standar mutu resmi dari FAA Frozen Food & Bakery. </p>
         <nav class="hero-breadcrumb">
             <a href="{{ route('welcome') }}">Beranda</a>
             <span class="sep">/</span>
-            <span class="crumb-active">Infografis</span>
+            <span class="crumb-active">Sertifikat</span>
         </nav>
     </div>
 </section>
@@ -50,12 +50,12 @@
 <section class="info-section">
     <div class="container">
         <div class="text-center mb-5" data-aos="fade-up">
-            <div class="section-tag">Edukasi &amp; Tips</div>
-            <h2 class="section-title">Galeri Infografis</h2>
-            <p class="text-muted small">Visualisasi informasi untuk gaya hidup yang lebih praktis dan sehat.</p>
+            <div class="section-tag">Sertifikat &amp; Penghargaan</div>
+            <h2 class="section-title">Galeri Sertifikat</h2>
+            <p class="text-muted small">Bukti Kualifikasi dan Standar mutu resmi dari FAA Frozen Food & Bakery.</p>
         </div>
         <div class="row g-4 popup-gallery">
-            @forelse($infografis as $info)
+            @forelse($sertifikat as $info)
             <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="{{ $loop->iteration * 50 }}">
                 <div class="info-card-wrapper">
                     <a href="{{ asset('storage/' . $info->gambar) }}" class="info-card" title="{{ $info->judul }}">
@@ -72,7 +72,7 @@
             @empty
             <div class="col-12 text-center py-5">
                 <div class="mb-3"><i class="bi bi-bar-chart-line text-muted" style="font-size: 3rem; opacity: 0.3;"></i></div>
-                <p class="text-muted">Belum ada data infografis yang tersedia.</p>
+                <p class="text-muted">Belum ada data sertifikat yang tersedia.</p>
             </div>
             @endforelse
         </div>

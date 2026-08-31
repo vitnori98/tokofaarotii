@@ -3,7 +3,7 @@
 
 <style>
     :root {
-        --faa-primary: #004aad;
+        --faa-primary: #0b73e9;
         --faa-primary-dark: #003580;
         --faa-accent: #f97316;
         --faa-bg: #eef1f5;

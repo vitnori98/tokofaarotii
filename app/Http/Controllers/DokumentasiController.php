@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Album;
-use App\Models\Infografis;
+use App\Models\Sertifikat;
 use App\Models\Video;
 use Illuminate\Support\Facades\Storage;
 
@@ -65,14 +65,14 @@ class DokumentasiController extends Controller
         return back()->with('success', 'Album berhasil dihapus!');
     }
 
-    // --- INFOGRAFIS ---
-    public function infografis()
+    // --- SERTIFIKAT ---
+    public function sertifikat()
     {
-        $infografis = Infografis::latest()->paginate(8);
-        return view('dokumentasi.infografis', compact('infografis'));
+        $sertifikat = Sertifikat::latest()->paginate(8);
+        return view('dokumentasi.sertifikat', compact('sertifikat'));
     }
 
-    public function storeInfografis(Request $request)
+    public function storeSertifikat(Request $request)
     {
         $data = $request->validate([
             'judul' => 'required|string|max:255',
@@ -81,15 +81,15 @@ class DokumentasiController extends Controller
         ]);
 
         if ($request->hasFile('gambar')) {
-            $data['gambar'] = $request->file('gambar')->store('infografis', 'public');
+            $data['gambar'] = $request->file('gambar')->store('sertifikat', 'public');
         }
 
-        Infografis::create($data);
+        Sertifikat::create($data);
 
-        return back()->with('success', 'Infografis berhasil ditambahkan!');
+        return back()->with('success', 'Sertifikat berhasil ditambahkan!');
     }
 
-    public function updateInfografis(Request $request, Infografis $infografis)
+    public function updateSertifikat(Request $request, Sertifikat $sertifikat)
     {
         $data = $request->validate([
             'judul' => 'required|string|max:255',
@@ -98,24 +98,24 @@ class DokumentasiController extends Controller
         ]);
 
         if ($request->hasFile('gambar')) {
-            if ($infografis->gambar) {
-                Storage::disk('public')->delete($infografis->gambar);
+            if ($sertifikat->gambar) {
+                Storage::disk('public')->delete($sertifikat->gambar);
             }
-            $data['gambar'] = $request->file('gambar')->store('infografis', 'public');
+            $data['gambar'] = $request->file('gambar')->store('sertifikat', 'public');
         }
 
-        $infografis->update($data);
+        $sertifikat->update($data);
 
-        return back()->with('success', 'Infografis berhasil diperbarui!');
+        return back()->with('success', 'Sertifikat berhasil diperbarui!');
     }
 
-    public function destroyInfografis(Infografis $infografis)
+    public function destroySertifikat(Sertifikat $sertifikat)
     {
-        if ($infografis->gambar) {
-            Storage::disk('public')->delete($infografis->gambar);
+        if ($sertifikat->gambar) {
+            Storage::disk('public')->delete($sertifikat->gambar);
         }
-        $infografis->delete();
-        return back()->with('success', 'Infografis berhasil dihapus!');
+        $sertifikat->delete();
+        return back()->with('success', 'Sertifikat berhasil dihapus!');
     }
 
     // --- VIDEO ---
@@ -185,9 +185,9 @@ class DokumentasiController extends Controller
         return view('album', compact('albums'));
     }
 
-    public function publicInfografis()
+    public function publicSertifikat()
     {
-        $infografis = Infografis::latest()->get();
-        return view('infografis', compact('infografis'));
+        $sertifikat = Sertifikat::latest()->get();
+        return view('sertifikat', compact('sertifikat'));
     }
 }

@@ -42,11 +42,11 @@
                         </a>
                      </li>
                      <li>
-                        <a class="dropdown-item-custom {{ request()->routeIs('infografis.public') ? 'active' : '' }}" href="{{ route('infografis.public') }}">
+                        <a class="dropdown-item-custom {{ request()->routeIs('sertifikat.public') ? 'active' : '' }}" href="{{ route('sertifikat.public') }}">
                            <div class="dropdown-item-icon">
                               <i class="bi bi-bar-chart-line fs-6"></i>
                            </div>
-                           <span>Infografis</span>
+                           <span>Sertifikat</span>
                         </a>
                      </li>
                      <li>

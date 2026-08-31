@@ -564,9 +564,9 @@
                        class="submenu-item {{ request()->routeIs('dokumentasi.album') ? 'active' : '' }}">
                         Album Kegiatan
                     </a>
-                    <a href="{{ route('dokumentasi.infografis') }}"
-                       class="submenu-item {{ request()->routeIs('dokumentasi.infografis') ? 'active' : '' }}">
-                        Infografis
+                    <a href="{{ route('dokumentasi.sertifikat') }}"
+                       class="submenu-item {{ request()->routeIs('dokumentasi.sertifikat') ? 'active' : '' }}">
+                        Sertifikat
                     </a>
                     <a href="{{ route('dokumentasi.video') }}"
                        class="submenu-item {{ request()->routeIs('dokumentasi.video') ? 'active' : '' }}">

@@ -81,7 +81,7 @@ Route::middleware('auth')->group(function () {
 Route::get('/produk-makanan', [ProductController::class, 'produkMakanan'])->name('produk.makanan');
 Route::get('/tentang-kami', [PegawaiController::class, 'publicIndex'])->name('tentang-kami');
 Route::get('/album-kegiatan', [DokumentasiController::class, 'publicAlbum'])->name('album.public');
-Route::get('/infografis-dokumentasi', [DokumentasiController::class, 'publicInfografis'])->name('infografis.public');
+Route::get('/sertifikat-dokumentasi', [DokumentasiController::class, 'publicSertifikat'])->name('sertifikat.public');
 Route::get('/video-dokumentasi', [DokumentasiController::class, 'publicVideo'])->name('video.public');
 Route::get('/faq-pertanyaan', [FaqController::class, 'publicIndex'])->name('faq.public');
 
@@ -269,10 +269,10 @@ Route::middleware(['auth', 'role:admin_master,pemilik'])->group(function () {
         Route::post('/album', [DokumentasiController::class, 'storeAlbum'])->name('album.store');
         Route::put('/album/{album}', [DokumentasiController::class, 'updateAlbum'])->name('album.update');
         Route::delete('/album/{album}', [DokumentasiController::class, 'destroyAlbum'])->name('album.destroy');
-        Route::get('/infografis', [DokumentasiController::class, 'infografis'])->name('infografis');
-        Route::post('/infografis', [DokumentasiController::class, 'storeInfografis'])->name('infografis.store');
-        Route::put('/infografis/{infografis}', [DokumentasiController::class, 'updateInfografis'])->name('infografis.update');
-        Route::delete('/infografis/{infografis}', [DokumentasiController::class, 'destroyInfografis'])->name('infografis.destroy');
+        Route::get('/sertifikat', [DokumentasiController::class, 'sertifikat'])->name('sertifikat');
+        Route::post('/sertifikat', [DokumentasiController::class, 'storeSertifikat'])->name('sertifikat.store');
+        Route::put('/sertifikat/{sertifikat}', [DokumentasiController::class, 'updateSertifikat'])->name('sertifikat.update');
+        Route::delete('/sertifikat/{sertifikat}', [DokumentasiController::class, 'destroySertifikat'])->name('sertifikat.destroy');
         Route::get('/video', [DokumentasiController::class, 'video'])->name('video');
         Route::post('/video', [DokumentasiController::class, 'storeVideo'])->name('video.store');
         Route::put('/video/{video}', [DokumentasiController::class, 'updateVideo'])->name('video.update');

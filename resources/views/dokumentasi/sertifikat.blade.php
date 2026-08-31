@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Infografis')
-@section('subtitle', 'Kumpulan infografis informasi produk dan perusahaan')
+@section('title', 'Sertifikat')
+@section('subtitle', 'Kumpulan sertifikat resmi perusahaan')
 
 @section('content')
 
@@ -16,30 +16,30 @@
 {{-- ── TOOLBAR ── --}}
 <div class="toolbar-wrap">
     <div class="toolbar-left">
-        <h3 class="toolbar-title">Daftar Infografis</h3>
+        <h3 class="toolbar-title">Daftar Sertifikat</h3>
     </div>
     <div class="toolbar-right">
         <button onclick="toggleModal('modal-tambah')" class="btn-primary">
-            <i class="fas fa-plus"></i> Tambah Infografis
+            <i class="fas fa-plus"></i> Tambah Sertifikat
         </button>
     </div>
 </div>
 
-{{-- ── GRID INFOGRAFIS ── --}}
-@if($infografis->isEmpty())
+{{-- ── GRID SERTIFIKAT ── --}}
+@if($sertifikat->isEmpty())
     <div class="empty-state-card">
         <i class="fas fa-chart-pie"></i>
-        <p>Belum ada infografis tersedia</p>
+        <p>Belum ada sertifikat tersedia</p>
     </div>
 @else
     <div class="info-grid">
-        @foreach($infografis as $info)
+        @foreach($sertifikat as $sert)
         <div class="info-card group">
             <div class="info-img-wrap">
-                @if($info->gambar)
-                <img src="{{ asset('storage/' . $info->gambar) }}" alt="{{ $info->judul }}">
+                @if($sert->gambar)
+                <img src="{{ asset('storage/' . $sert->gambar) }}" alt="{{ $sert->judul }}">
                 <div class="info-overlay">
-                    <a href="{{ asset('storage/' . $info->gambar) }}" target="_blank" class="btn-view-full">
+                    <a href="{{ asset('storage/' . $sert->gambar) }}" target="_blank" class="btn-view-full">
                         <i class="fas fa-search-plus"></i> Lihat Full
                     </a>
                 </div>
@@ -48,13 +48,13 @@
                 @endif
             </div>
             <div class="info-body">
-                <h4 class="info-title">{{ $info->judul }}</h4>
-                <p class="info-desc">{{ Str::limit($info->deskripsi, 60) }}</p>
+                <h4 class="info-title">{{ $sert->judul }}</h4>
+                <p class="info-desc">{{ Str::limit($sert->deskripsi, 60) }}</p>
                 <div class="info-actions-standard">
-                    <button onclick="editInfografis({{ json_encode($info) }})" class="btn-action btn-edit" title="Edit">
+                    <button onclick="editSertifikat({{ json_encode($sert) }})" class="btn-action btn-edit" title="Edit">
                         <i class="fas fa-edit"></i> Edit
                     </button>
-                    <form action="{{ route('dokumentasi.infografis.destroy', $info->id) }}" method="POST" onsubmit="return confirm('Hapus infografis ini?')" style="margin:0;">
+                    <form action="{{ route('dokumentasi.sertifikat.destroy', $sert->id) }}" method="POST" onsubmit="return confirm('Hapus sertifikat ini?')" style="margin:0;">
                         @csrf @method('DELETE')
                         <button type="submit" class="btn-action btn-delete" title="Hapus">
                             <i class="fas fa-trash-alt"></i> Hapus
@@ -66,9 +66,9 @@
         @endforeach
     </div>
 
-    @if($infografis->hasPages())
+    @if($sertifikat->hasPages())
     <div class="pagination-wrap" style="margin-top: 2rem; display: flex; justify-content: center;">
-        {{ $infografis->links() }}
+        {{ $sertifikat->links() }}
     </div>
     @endif
 @endif
@@ -77,14 +77,14 @@
 <div id="modal-tambah" class="modal-overlay hidden">
     <div class="modal-card">
         <div class="modal-header">
-            <h3 class="modal-title">Tambah Infografis</h3>
+            <h3 class="modal-title">Tambah Sertifikat</h3>
             <button onclick="toggleModal('modal-tambah')" class="btn-close-modal"><i class="fas fa-times"></i></button>
         </div>
-        <form action="{{ route('dokumentasi.infografis.store') }}" method="POST" enctype="multipart/form-data" class="modal-form">
+        <form action="{{ route('dokumentasi.sertifikat.store') }}" method="POST" enctype="multipart/form-data" class="modal-form">
             @csrf
             <div class="form-group">
-                <label>Judul Infografis</label>
-                <input type="text" name="judul" required placeholder="Contoh: Manfaat Frozen Food">
+                <label>Judul Sertifikat</label>
+                <input type="text" name="judul" required placeholder="Contoh: Sertifikat Kompetensi">
             </div>
             <div class="form-group">
                 <label>File Gambar</label>
@@ -92,11 +92,11 @@
             </div>
             <div class="form-group">
                 <label>Keterangan Singkat</label>
-                <textarea name="deskripsi" rows="3" placeholder="Deskripsi singkat infografis..."></textarea>
+                <textarea name="deskripsi" rows="3" placeholder="Deskripsi singkat sertifikat..."></textarea>
             </div>
             <div class="modal-footer">
                 <button type="button" onclick="toggleModal('modal-tambah')" class="btn-cancel">Batal</button>
-                <button type="submit" class="btn-submit">Simpan Infografis</button>
+                <button type="submit" class="btn-submit">Simpan Sertifikat</button>
             </div>
         </form>
     </div>
@@ -106,13 +106,13 @@
 <div id="modal-edit" class="modal-overlay hidden">
     <div class="modal-card">
         <div class="modal-header">
-            <h3 class="modal-title">Edit Infografis</h3>
+            <h3 class="modal-title">Edit Sertifikat</h3>
             <button onclick="toggleModal('modal-edit')" class="btn-close-modal"><i class="fas fa-times"></i></button>
         </div>
         <form id="form-edit" method="POST" enctype="multipart/form-data" class="modal-form">
             @csrf @method('PUT')
             <div class="form-group">
-                <label>Judul Infografis</label>
+                <label>Judul Sertifikat</label>
                 <input type="text" name="judul" id="edit-judul" required>
             </div>
             <div class="form-group">
@@ -125,7 +125,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" onclick="toggleModal('modal-edit')" class="btn-cancel">Batal</button>
-                <button type="submit" class="btn-submit">Update Infografis</button>
+                <button type="submit" class="btn-submit">Update Sertifikat</button>
             </div>
         </form>
     </div>
@@ -198,10 +198,10 @@
         document.getElementById(id).classList.toggle('hidden');
     }
 
-    function editInfografis(info) {
+    function editSertifikat(info) {
         document.getElementById('edit-judul').value = info.judul;
         document.getElementById('edit-deskripsi').value = info.deskripsi || '';
-        document.getElementById('form-edit').action = `{{ url('dokumentasi/infografis') }}/${info.id}`;
+        document.getElementById('form-edit').action = `{{ url('dokumentasi/sertifikat') }}/${info.id}`;
         toggleModal('modal-edit');
     }
 

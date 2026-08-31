@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up()
     {
-        Schema::create('infografis', function (Blueprint $table) {
+        Schema::create('sertifikat', function (Blueprint $table) {
             $table->id();
             $table->string('judul');
             $table->string('gambar');
@@ -19,6 +19,6 @@ return new class extends Migration
 
     public function down()
     {
-        Schema::dropIfExists('infografis');
+        Schema::dropIfExists('sertifikat');
     }
 };
