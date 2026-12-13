@@ -71,7 +71,7 @@ class ProductController extends Controller
             "price" => "required|numeric|min:0",
             "category_id" => "required|exists:categories,id",
             "unit" => "required|string|max:20",
-            "image" => "nullable|image|mimes:jpeg,png,jpg,gif|max:2048",
+            "image" => "nullable|image|mimes:jpeg,png,jpg,gif|max:10240",
         ]);
 
         // Auto-assign store_id
@@ -131,7 +131,7 @@ class ProductController extends Controller
             "price" => "required|numeric|min:0",
             "category_id" => "required|exists:categories,id",
             "unit" => "required|string|max:20",
-            "image" => "nullable|image|mimes:jpeg,png,jpg,gif|max:2048",
+            "image" => "nullable|image|mimes:jpeg,png,jpg,gif|max:10240",
             "store_id" => "nullable|exists:stores,id",
         ]);
 

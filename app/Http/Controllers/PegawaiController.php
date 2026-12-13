@@ -25,7 +25,7 @@ class PegawaiController extends Controller
         $request->validate([
             'nama' => 'required|string|max:255',
             'posisi' => 'required|string|max:255',
-            'foto' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'foto' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:10240', // Maksimal 10MB
         ]);
 
         $fotoPath = null;
@@ -59,7 +59,7 @@ class PegawaiController extends Controller
         $request->validate([
             'nama' => 'required|string|max:255',
             'posisi' => 'required|string|max:255',
-            'foto' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'foto' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:10240',
         ]);
 
         $pegawai = Pegawai::findOrFail($id);

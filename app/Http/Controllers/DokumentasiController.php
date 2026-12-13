@@ -22,7 +22,7 @@ class DokumentasiController extends Controller
         $data = $request->validate([
             'judul' => 'required|string|max:255',
             'deskripsi' => 'nullable|string',
-            'gambar' => 'required|image|mimes:jpeg,png,jpg|max:2048',
+            'gambar' => 'required|image|mimes:jpeg,png,jpg|max:10240',
             'tanggal' => 'nullable|date',
         ]);
 
@@ -40,7 +40,7 @@ class DokumentasiController extends Controller
         $data = $request->validate([
             'judul' => 'required|string|max:255',
             'deskripsi' => 'nullable|string',
-            'gambar' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
+            'gambar' => 'nullable|image|mimes:jpeg,png,jpg|max:10240',
             'tanggal' => 'nullable|date',
         ]);
 
@@ -77,7 +77,7 @@ class DokumentasiController extends Controller
         $data = $request->validate([
             'judul' => 'required|string|max:255',
             'deskripsi' => 'nullable|string',
-            'gambar' => 'required|image|mimes:jpeg,png,jpg,webp|max:3072',
+            'gambar' => 'required|image|mimes:jpeg,png,jpg,webp|max:10240',
         ]);
 
         if ($request->hasFile('gambar')) {
@@ -94,7 +94,7 @@ class DokumentasiController extends Controller
         $data = $request->validate([
             'judul' => 'required|string|max:255',
             'deskripsi' => 'nullable|string',
-            'gambar' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:3072',
+            'gambar' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:10240',
         ]);
 
         if ($request->hasFile('gambar')) {
@@ -129,7 +129,7 @@ class DokumentasiController extends Controller
     {
         $data = $request->validate([
             'judul' => 'required|string|max:255',
-            'gambar' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:3072',
+            'gambar' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:10240',
             'url' => 'required|url',
             'deskripsi' => 'nullable|string',
         ]);
@@ -147,7 +147,7 @@ class DokumentasiController extends Controller
     {
         $data = $request->validate([
             'judul' => 'required|string|max:255',
-            'gambar' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:3072',
+            'gambar' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:10240',
             'url' => 'required|url',
             'deskripsi' => 'nullable|string',
         ]);
